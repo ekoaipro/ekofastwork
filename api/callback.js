@@ -9,10 +9,11 @@ function readCookie(req, name) {
 
 function popupResponse(res, status, payload) {
   const safePayload = JSON.stringify(payload).replace(/</g, "\\u003c");
+  res.statusCode = 200;
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("X-Content-Type-Options", "nosniff");
-  return res.status(200).send(`<!doctype html><html><head><meta charset="utf-8"><title>GitHub OAuth</title></head><body><p>Autentikasi selesai. Jendela ini akan menutup otomatis.</p><script>
+  return res.end(`<!doctype html><html><head><meta charset="utf-8"><title>GitHub OAuth</title></head><body><p>Autentikasi selesai. Jendela ini akan menutup otomatis.</p><script>
     (() => {
       const status = ${JSON.stringify(status)};
       const payload = ${safePayload};
@@ -35,8 +36,9 @@ function popupResponse(res, status, payload) {
 
 export default async function handler(req, res) {
   if (req.method !== "GET") {
+    res.statusCode = 405;
     res.setHeader("Allow", "GET");
-    return res.status(405).send("Method not allowed");
+    return res.end("Method not allowed");
   }
 
   const params = new URL(req.url, SITE_ORIGIN).searchParams;
@@ -78,10 +80,7 @@ export default async function handler(req, res) {
       throw new Error(tokenData.error_description || tokenData.error || "GitHub menolak autentikasi.");
     }
 
-    return popupResponse(res, "success", {
-      token: tokenData.access_token,
-      provider: "github",
-    });
+    return popupResponse(res, "success", { token: tokenData.access_token, provider: "github" });
   } catch (error) {
     return popupResponse(res, "error", {
       message: error instanceof Error ? error.message : "Autentikasi GitHub gagal.",
