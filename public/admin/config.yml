@@ -1,0 +1,40 @@
+backend:
+  name: github
+  repo: ekoaipro/ekofastwork
+  branch: main
+  # OAuth proxy must be configured before GitHub login can work.
+  # Set base_url to the deployed OAuth service URL after configuration.
+  # base_url: https://YOUR-OAUTH-SERVICE
+  # auth_endpoint: auth
+
+site_url: https://ekowah.vercel.app
+display_url: https://ekowah.vercel.app
+logo_url: /favicon.svg
+
+media_folder: public/uploads
+public_folder: /uploads
+
+publish_mode: editorial_workflow
+locale: id
+
+collections:
+  - name: blog
+    label: Artikel
+    label_singular: Artikel
+    folder: src/content/blog
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    summary: "{{title}} — {{category}}"
+    sortable_fields: [publishDate, title, category]
+    fields:
+      - { label: Judul, name: title, widget: string }
+      - { label: Ringkasan, name: excerpt, widget: text }
+      - { label: Kategori, name: category, widget: string }
+      - { label: Penulis, name: author, widget: string, default: "Eko Wah" }
+      - { label: Tanggal Terbit, name: publishDate, widget: datetime, format: "YYYY-MM-DD", date_format: "DD MMMM YYYY", time_format: false }
+      - { label: Gambar Utama, name: image, widget: image }
+      - { label: Tag, name: tags, widget: list, required: false }
+      - { label: Draft, name: draft, widget: boolean, default: true, required: false }
+      - { label: Isi Artikel, name: body, widget: markdown }
