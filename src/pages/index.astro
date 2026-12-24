@@ -3,34 +3,35 @@ import Container from "@/components/container.astro";
 import Postlist from "@/components/postlist.astro";
 import Layout from "@/layouts/Layout.astro";
 import { latestPosts } from "@/utils/content";
-// Use Astro.glob() to fetch all posts, and then sort them by date.
-// const posts = (await Astro.glob("./blog/*.{md,mdx}")).sort(
-//   (a, b) =>
-//     new Date(b.frontmatter.publishDate).valueOf() -
-//     new Date(a.frontmatter.publishDate).valueOf()
-// );
-// console.log(posts[0].frontmatter.image);
 ---
-
-<Layout title="">
+<Layout title="Beranda" desc="Eko Fastwork — catatan, panduan, dan wawasan seputar teknologi, pengembangan web, serta solusi digital.">
   <Container>
     <main>
-      <div class="grid gap-10 lg:gap-10 md:grid-cols-2">
-        {
-          latestPosts
-            .slice(0, 2)
-            .map((post) => (
-              <Postlist post={post} aspect="landscape" preloadImage={true} />
-            ))
-        }
-      </div>
-      <div class="grid gap-10 mt-10 lg:gap-10 md:grid-cols-2 xl:grid-cols-3">
-        {
-          latestPosts
-            .slice(2)
-            .map((post) => <Postlist post={post} aspect="square" />)
-        }
-      </div>
+      <section class="border-b border-gray-100 py-12 dark:border-gray-800 md:py-20">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-blue-400">Eko Fastwork · Digital Journal</p>
+        <h1 class="mt-5 max-w-4xl text-4xl font-bold leading-tight tracking-tight text-gray-900 dark:text-white md:text-6xl">
+          Ide digital. Pengetahuan praktis. <span class="text-blue-600 dark:text-blue-400">Karya yang berdampak.</span>
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-gray-600 dark:text-gray-400">
+          Ruang berbagi catatan, tutorial, dan insight tentang teknologi, pengembangan website, aplikasi, serta produktivitas digital.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/archive" class="rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-700">Jelajahi artikel →</a>
+          <a href="/about" class="rounded-full border border-gray-300 px-6 py-3 text-sm font-semibold text-gray-700 transition hover:border-blue-500 dark:border-gray-700 dark:text-gray-200">Tentang Eko Fastwork</a>
+        </div>
+      </section>
+      <section class="pt-12">
+        <div class="mb-8 flex items-end justify-between gap-4">
+          <div><p class="text-sm font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400">Bacaan terbaru</p><h2 class="mt-2 text-2xl font-bold text-gray-900 dark:text-white md:text-3xl">Artikel pilihan</h2></div>
+          <a href="/archive" class="text-sm font-medium text-blue-600 dark:text-blue-400">Semua artikel →</a>
+        </div>
+        <div class="grid gap-10 md:grid-cols-2 lg:gap-10">
+          {latestPosts.slice(0, 2).map((post) => <Postlist post={post} aspect="landscape" preloadImage={true} />)}
+        </div>
+        <div class="mt-10 grid gap-10 md:grid-cols-2 lg:gap-10 xl:grid-cols-3">
+          {latestPosts.slice(2).map((post) => <Postlist post={post} aspect="square" />)}
+        </div>
+      </section>
     </main>
   </Container>
 </Layout>
