@@ -2,10 +2,8 @@ backend:
   name: github
   repo: ekoaipro/ekofastwork
   branch: main
-  # OAuth proxy must be configured before GitHub login can work.
-  # Set base_url to the deployed OAuth service URL after configuration.
-  # base_url: https://YOUR-OAUTH-SERVICE
-  # auth_endpoint: auth
+  base_url: https://ekowah.vercel.app
+  auth_endpoint: api/auth
 
 site_url: https://ekowah.vercel.app
 display_url: https://ekowah.vercel.app
