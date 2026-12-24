@@ -8,8 +8,8 @@ export interface Props { title?: string; desc?: string; ogimage?: string; }
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
 const { title, desc, ogimage = "/opengraph.jpg" } = Astro.props;
 const resolvedOGImage = checkImageUrl(ogimage, Astro.site);
-const makeTitle = title ? title + " | Eko Fastwork" : "Eko Fastwork — Ide Digital, Pengetahuan Praktis";
-const description = desc || "Eko Fastwork adalah ruang berbagi catatan, tutorial, dan insight tentang teknologi, pengembangan web, aplikasi, dan produktivitas digital.";
+const makeTitle = title ? title + " | Eko Wah" : "Eko Wah — Ide Digital, Pengetahuan Praktis";
+const description = desc || "Eko Wah adalah ruang berbagi catatan, tutorial, dan insight tentang teknologi, pengembangan web, aplikasi, dan produktivitas digital.";
 ---
 <!DOCTYPE html>
 <html lang="id">
@@ -21,7 +21,7 @@ const description = desc || "Eko Fastwork adalah ruang berbagi catatan, tutorial
     <meta name="generator" content={Astro.generator} />
     <SEO title={makeTitle} description={description} canonical={canonicalURL}
       twitter={{ card: "summary_large_image" }}
-      openGraph={{ basic: { url: canonicalURL, type: "website", title: makeTitle, image: resolvedOGImage }, image: { alt: "Eko Fastwork — Digital Journal" } }} />
+      openGraph={{ basic: { url: canonicalURL, type: "website", title: makeTitle, image: resolvedOGImage }, image: { alt: "Eko Wah — Digital Journal" } }} />
   </head>
   <body><Navbar /><slot /><Footer />
     <style is:global>img { content-visibility: auto; }</style>
